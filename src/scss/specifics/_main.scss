@@ -6,11 +6,10 @@
   position: absolute;
   text-wrap: wrap !important;
   max-width: 100%;
-  z-index: 2;
+  z-index: 10; // Higher than canvas
   top: 10%;
   left: 50%;
   transform: translate(-50%, -50%);
-  opacity: 0;
 
   @include lg {
     font-size: 108px;
@@ -24,12 +23,14 @@
   left: 0;
   width: 100%;
   height: 100dvh;
-  // z-index: -1; // Ensure it stays behind other content
+  z-index: 1; // Background layer
+  opacity: 1 !important; // FORCE VISIBLE - NEVER HIDE
+  visibility: visible !important; // FORCE VISIBLE - NEVER HIDE
 }
 
 nav {
   color: white;
-  z-index: 2;
+  z-index: 5; // Higher than canvas
   position: relative;
   padding: 4rem;
   display: flex;
@@ -44,7 +45,7 @@ nav {
 
 .container {
   color: white;
-  z-index: 2;
+  z-index: 5; // Higher than canvas
   display: flex;
 
   justify-content: center;
@@ -60,6 +61,7 @@ nav {
     box-shadow: 15px 15px 50px rgba(0, 0, 0, 0.2);
     animation: blobbing 16s infinite;
     overflow: hidden;
+
     &:hover {
       animation-play-state: paused;
     }
@@ -69,13 +71,16 @@ nav {
         border-radius: 30% 60% 70% 30% / 30% 30% 70% 70%;
         box-shadow: 15px 15px 50px rgba(0, 0, 0, 0.2);
       }
+
       25% {
         border-radius: 58% 60% 75% 25% / 76% 50% 54% 40%;
       }
+
       50% {
         border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
         box-shadow: -10px -5px 50px rgba(0, 0, 0, 0.2);
       }
+
       75% {
         border-radius: 36% 67% 58% 42% / 63% 68% 32% 37%;
       }
@@ -103,6 +108,7 @@ nav {
       h3 {
         font-size: 1.6rem;
       }
+
       p {
         font-size: 1.2rem;
         text-align: center;
@@ -110,9 +116,10 @@ nav {
 
         max-width: 90%;
         margin-bottom: 1rem;
-        @include md {
-          max-width: 50%;
-        }
+
+        // @include md {
+        //   max-width: 50%;
+        // }
       }
     }
 
@@ -124,12 +131,14 @@ nav {
       color: white;
       font-size: 1.4rem;
       cursor: pointer;
+
       &:hover {
         background-color: transparent;
         color: rgb(117, 117, 117);
         transition: 0.5s ease-in-out;
       }
     }
+
     .projectsBtn {
       font-size: 1.8rem;
     }
@@ -146,6 +155,7 @@ nav {
       align-items: center;
       justify-content: center;
       text-align: center;
+
       a {
         color: white;
         text-decoration: none;
@@ -153,6 +163,7 @@ nav {
         // font-weight: bold;
       }
     }
+
     .description {
       font-size: 1.2rem;
       font-style: italic;
@@ -180,22 +191,22 @@ nav {
           opacity: 0.8;
           transform: scale(0.9) translateZ(0);
           filter: blur(10px);
-          background: linear-gradient(
-            to left,
+          background: linear-gradient(to left,
 
-            #c42da8,
-            #9e16c3,
-            #6501de,
-            #9e16c3,
-            #c42da8
-          );
+              #c42da8,
+              #9e16c3,
+              #6501de,
+              #9e16c3,
+              #c42da8);
           background-size: 200% 200%;
           animation: animateGlow 3s linear infinite;
         }
+
         @keyframes animateGlow {
           0% {
             background-position: 0% 50%;
           }
+
           100% {
             background-position: 200% 50%;
           }

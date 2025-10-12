@@ -1,65 +1,74 @@
 import { useEffect, useState } from "react";
 import { githubProjects } from "../assets/githubprojects";
 import { motion, AnimatePresence } from "framer-motion";
+import ModalComponent from "./ModalComponent";
 
 const GitHubProjectsComponent = () => {
-  // const specificRepos = [
-  //   "reactspeech",
-  //   "BackEndProjectWebappTS",
-  //   "ASPNET_Assignment_DG",
-  //   "CMS_Assignment_DG",
-  // ];
+	const [projects, setProjects] = useState(githubProjects);
+	const [selectedProjectId, setSelectedProjectId] = useState(null);
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [selectedProject, setSelectedProject] = useState(null);
 
-  const [projects, setProjects] = useState(githubProjects);
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
+	const handleProjectClick = (project) => {
+		setSelectedProject(project);
+		setIsModalOpen(true);
+	};
 
-  const handleProjectClick = (projectId) => {
-    setSelectedProjectId(selectedProjectId === projectId ? null : projectId);
-  };
+	const handleCloseModal = () => {
+		setIsModalOpen(false);
+		setSelectedProject(null);
+	};
 
+	return (
+		<>
+			<ul className='gh-list'>
+				{projects.map((project) => (
+					<li key={project.id}>
+						<a
+							href='#'
+							onClick={(e) => {
+								e.preventDefault();
+								handleProjectClick(project);
+							}}
+							style={{ cursor: "pointer" }}
+						>
+							{project.name}
+						</a>
+					</li>
+				))}
+			</ul>
 
-  return (
-    <>
-      <ul className="gh-list">
-        {projects.map((project) => (
-          <li key={project.id}>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => {
-                e.preventDefault();
-                handleProjectClick(project.id);
-              }}
-            >
-              {project.name}
-            </a>
-            <AnimatePresence>
-              {selectedProjectId === project.id && (
-                <motion.div
-                  className="description"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.3 }}
-                  key={project.id}
-                >
-                  {project.description}
-                  <a
-                    className="ghBtn"
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <i className="fa-brands fa-github"></i>
-                  </a>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
+			<ModalComponent
+				shouldShow={isModalOpen}
+				onRequestClose={handleCloseModal}
+			>
+				{selectedProject && (
+					<div className='project-modal'>
+						<h2 className='project-modal-title'>{selectedProject.name}</h2>
+						<div className='project-modal-content'>
+							<p className='project-modal-description'>
+								{selectedProject.description}
+							</p>
+							<div className='project-modal-actions'>
+								<a
+									className='project-modal-link'
+									href={selectedProject.url}
+									target='_blank'
+									rel='noopener noreferrer'
+								>
+									{selectedProject.url.toLowerCase().includes("github") && (
+										<i className='fa-brands fa-github'></i>
+									)}
+									{selectedProject.url.toLowerCase().includes("github")
+										? " View on GitHub"
+										: "View project"}
+								</a>
+							</div>
+						</div>
+					</div>
+				)}
+			</ModalComponent>
+		</>
+	);
 };
 export default GitHubProjectsComponent;
