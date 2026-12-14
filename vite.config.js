@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { fileURLToPath } from "node:url";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -12,10 +13,14 @@ export default defineConfig({
 		},
 	},
 	build: {
-		rollupOptions: {
+		rolldownOptions: {
+			input: {
+				photography: fileURLToPath(new URL("./index.html", import.meta.url)),
+				developer: fileURLToPath(new URL("./dev/index.html", import.meta.url)),
+			},
 			output: {
-				manualChunks: {
-					three: ["three"],
+				codeSplitting: {
+					groups: [{ name: "three", test: /[\\/]node_modules[\\/]three[\\/]/ }],
 				},
 			},
 		},

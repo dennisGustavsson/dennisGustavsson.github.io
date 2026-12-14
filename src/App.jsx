@@ -6,6 +6,7 @@ import "./scss/App.scss";
 function App() {
 	return (
 		<>
+			<a className='photography-link' href='/'>Photography</a>
 			<TitleComponent />
 			<HeroCanvasComponent />
 			<AboutSection />

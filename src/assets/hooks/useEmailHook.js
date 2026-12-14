@@ -1,15 +1,5 @@
-import { useState, useEffect } from "react";
-
 const useEmail = (encodedEmail) => {
-  const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    if (encodedEmail) {
-      setEmail(atob(encodedEmail));
-    }
-  }, [encodedEmail]);
-
-  return email;
+  return encodedEmail ? atob(encodedEmail) : "";
 };
 
 export default useEmail;

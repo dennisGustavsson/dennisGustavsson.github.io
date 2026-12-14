@@ -1,6 +1,25 @@
 # Dennis Gustavsson - Portfolio Website
 
-A modern portfolio website built with React and Vite, showcasing my skills and projects as a developer.
+A photography website and developer portfolio built with React and Vite.
+
+- `/` is the Swedish photography website.
+- `/dev` is the existing developer portfolio.
+
+Both pages have their own HTML entry point, so they can be opened directly on GitHub Pages.
+
+## Photography gallery
+
+Place photographs in `src/assets/` and import them at the top of `src/PhotographyPage.jsx`. Add them to the `photographs` array. For example:
+
+```js
+import portrait from "./assets/portrait.jpg";
+
+const photographs = [
+  { src: portrait, alt: "Beskrivning av porträttet", caption: "Valfri bildtext" },
+];
+```
+
+Provide a descriptive `alt` text for each image. Keep the optional `caption` field only when a visible caption is desired. The gallery placeholder is shown while the array is empty.
 
 ## Tech Stack
 
@@ -14,7 +33,7 @@ A modern portfolio website built with React and Vite, showcasing my skills and p
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
+- Node.js 20.19+ or 22.12+ (Node.js 21 is not supported)
 - npm
 
 ### Setup
@@ -60,8 +79,8 @@ npm run deploy
 ### Configuration
 
 - GitHub Pages serves from the `gh-pages` branch
-- Vite config includes the correct base path for the repository
-- Site is available at: https://dennisgustavsson.github.io/
+- Vite builds both page entry points with `/` as the base path.
+- `public/CNAME` specifies the custom domain used by GitHub Pages.
 
 ## Features
 
