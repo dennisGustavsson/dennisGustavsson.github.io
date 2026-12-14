@@ -1,3 +1,5 @@
+@use "../core/breakpoints" as *;
+
 @keyframes modal-bg-in {
   from {
     opacity: 0;

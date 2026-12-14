@@ -18,7 +18,7 @@ const HeroCanvasComponent = () => {
 		scene.fog = new THREE.Fog(0x0f34f0, 1, 8);
 
 		// Animate fog color from blue to magenta
-		gsap.to(scene.fog.color, {
+		const fogAnimation = gsap.to(scene.fog.color, {
 			r: 1, // Magenta (1, 0, 1)
 			g: 0,
 			b: 7,
@@ -29,6 +29,8 @@ const HeroCanvasComponent = () => {
 		});
 
 		let lavaMesh;
+		let active = true;
+		let frameId;
 		// LOAD MODEL
 		const loader = new GLTFLoader();
 
@@ -52,13 +54,14 @@ const HeroCanvasComponent = () => {
 
 		const modelPath = import.meta.env.BASE_URL + "assets/untitled.glb";
 		loader.load(modelPath, function (gltf) {
+			if (!active) return;
 			lavaMesh = gltf.scene;
 			scene.add(lavaMesh);
 			lavaMesh.position.set(0, 0, 0);
 			setModelScaleBasedOnWidth();
 		});
 
-		window.addEventListener("resize", () => {
+		const handleResize = () => {
 			sizes.width = window.innerWidth;
 			sizes.height = window.innerHeight;
 
@@ -67,7 +70,8 @@ const HeroCanvasComponent = () => {
 			renderer.setSize(sizes.width, sizes.height);
 
 			setModelScaleBasedOnWidth();
-		});
+		};
+		window.addEventListener("resize", handleResize);
 
 		// SIZE
 		const sizes = {
@@ -89,18 +93,6 @@ const HeroCanvasComponent = () => {
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 		renderer.render(scene, camera);
 
-		// RESIZE
-		window.addEventListener("resize", () => {
-			// Update sizes
-			sizes.width = window.innerWidth;
-			sizes.height = window.innerHeight;
-
-			// Update camera
-			camera.aspect = sizes.width / sizes.height;
-			camera.updateProjectionMatrix();
-			renderer.setSize(sizes.width, sizes.height);
-		});
-
 		// CONTROLS
 		const controls = new OrbitControls(camera, renderer.domElement);
 		controls.enableDamping = true;
@@ -118,7 +110,7 @@ const HeroCanvasComponent = () => {
 				lavaMesh.rotation.x += 0.0011; // Rotate on x-axis
 			}
 			renderer.render(scene, camera);
-			window.requestAnimationFrame(loop);
+			frameId = window.requestAnimationFrame(loop);
 		};
 		loop();
 
@@ -126,6 +118,25 @@ const HeroCanvasComponent = () => {
 		const tl = gsap.timeline({ defaults: { duration: 1 } });
 		tl.fromTo(".title", { opacity: 0 }, { opacity: 1 });
 		tl.fromTo(".text-box", { opacity: 0 }, { opacity: 1 });
+
+		return () => {
+			active = false;
+			window.cancelAnimationFrame(frameId);
+			window.removeEventListener("resize", handleResize);
+			fogAnimation.kill();
+			tl.kill();
+			controls.dispose();
+			scene.traverse((object) => {
+				if (object.isMesh) {
+					object.geometry.dispose();
+					const materials = Array.isArray(object.material)
+						? object.material
+						: [object.material];
+					materials.forEach((material) => material.dispose());
+				}
+			});
+			renderer.dispose();
+		};
 	}, []);
 
 	return (

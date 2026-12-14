@@ -1,4 +1,3 @@
-@import "./core/base.scss";
-@import "./core/breakpoints.scss";
-@import "./specifics/main.scss";
-@import "./specifics/modal.scss";
+@use "./core/base";
+@use "./specifics/main";
+@use "./specifics/modal";
